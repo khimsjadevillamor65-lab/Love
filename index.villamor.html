@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gift For Her</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh; overflow: hidden; background: #171212;
+    font-family: "Trebuchet MS", sans-serif; color: #4a3033;
+    display: flex; align-items: center; justify-content: center;
+  }
+  button { font: inherit; cursor: pointer; border: 0; }
+  #open {
+    background: #ff4d6d; color: #fff; font-size: 20px; padding: 16px 30px;
+    border-radius: 40px; animation: pulse 1.2s infinite;
+  }
+  @keyframes pulse { 50% { transform: scale(1.08); } }
+  #card {
+    display: none; position: relative; overflow: hidden;
+    width: 94vw; max-width: 850px; height: 88vh; max-height: 620px;
+    border-radius: 18px; background: linear-gradient(#fdeeee, #ffcfc4);
+  }
+  #close {
+    position: absolute; top: 12px; right: 12px; z-index: 3;
+    width: 30px; height: 30px; border-radius: 50%; background: #e63950; color: #fff;
+  }
+  #letter {
+    position: absolute; top: 55px; left: 5%; width: 90%; max-width: 360px;
+    min-height: 140px; padding: 14px; line-height: 1.6; white-space: pre-wrap;
+    background: #ffffff80; border-radius: 8px; z-index: 2;
+  }
+  #letter::after { content: "|"; animation: blink .8s infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .scene {
+    position: absolute; bottom: 16%; left: 50%; width: 100px; height: 140px;
+    margin-left: -50px; perspective: 800px;
+  }
+  .ring {
+    width: 100%; height: 100%; position: relative;
+    transform-style: preserve-3d; animation: spin 16s linear infinite;
+  }
+  @keyframes spin {
+    from { transform: translateZ(-160px) rotateY(0); }
+    to   { transform: translateZ(-160px) rotateY(360deg); }
+  }
+  .photo {
+    position: absolute; inset: 0; background: #fff; border: 5px solid #fff;
+    border-radius: 12px; box-shadow: 0 6px 16px #0003; overflow: hidden;
+    display: flex; align-items: center; justify-content: center; font-size: 46px;
+  }
+  .photo img { width: 100%; height: 100%; object-fit: cover; }
+  .heart { position: absolute; bottom: -30px; pointer-events: none; animation: rise linear forwards; }
+  @keyframes rise { to { transform: translateY(-700px) rotate(40deg); opacity: 0; } }
+  @media (min-width: 700px) {
+    .scene { left: 70%; bottom: 35%; }
+  }
+</style>
+</head>
+<body>
+
+<button id="open">🎁 Open your gift</button>
+
+<div id="card">
+  <button id="close" aria-label="Close">✕</button>
+  <div id="letter"></div>
+  <div class="scene"><div class="ring" id="ring"></div></div>
+</div>
+
+<script>
+  // ===== EDIT THESE =====
+  const MESSAGE = "Hi babyyy, HAPPY 15 MONTHSARY...\nI i just want to thank you for staying kahit na lagi tayo nag aaway kahit ns nasasaktan kita babh pero andito ka parin minamahal ako. Mahal na mahal kita babyyy.\nI love you! ❤️";
+
+  // Put photo file names here, e.g. ["us1.jpg", "us2.jpg"]
+  // (keep the photos in the same folder as this file)
+  const PHOTOS = [];
+  // ======================
+
+  const EMOJIS = ["💑", "🌹", "💌", "🥰", "🎀", "💍", "🌸", "💖"];
+  const items = PHOTOS.length ? PHOTOS : EMOJIS;
+  const ring = document.getElementById("ring");
+  const radius = Math.max(160, items.length * 20);
+
+  items.forEach((item, i) => {
+    const d = document.createElement("div");
+    d.className = "photo";
+    d.style.transform = `rotateY(${i * 360 / items.length}deg) translateZ(${radius}px)`;
+    if (PHOTOS.length) {
+      const img = document.createElement("img");
+      img.src = item;
+      d.appendChild(img);
+    } else {
+      d.textContent = item;
+    }
+    ring.appendChild(d);
+  });
+
+  const card = document.getElementById("card");
+  const openBtn = document.getElementById("open");
+  const letter = document.getElementById("letter");
+  let typing, hearts;
+
+  openBtn.onclick = () => {
+    openBtn.style.display = "none";
+    card.style.display = "block";
+    const chars = Array.from(MESSAGE);
+    let i = 0;
+    letter.textContent = "";
+    typing = setInterval(() => {
+      if (i < chars.length) letter.textContent += chars[i++];
+      else clearInterval(typing);
+    }, 60);
+    hearts = setInterval(() => {
+      const h = document.createElement("span");
+      h.className = "heart";
+      h.textContent = "❤️";
+      h.style.left = Math.random() * 95 + "%";
+      h.style.fontSize = 12 + Math.random() * 18 + "px";
+      h.style.animationDuration = 4 + Math.random() * 3 + "s";
+      card.appendChild(h);
+      setTimeout(() => h.remove(), 7000);
+    }, 400);
+  };
+
+  document.getElementById("close").onclick = () => {
+    clearInterval(typing);
+    clearInterval(hearts);
+    card.style.display = "none";
+    openBtn.style.display = "block";
+  };
+</script>
+</body>
+</htm>
